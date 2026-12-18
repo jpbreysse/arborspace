@@ -60,7 +60,7 @@ Then click **Import**. The rule appears at once under **Active rules**, and the 
 
 ## 2. Make it fire
 
-Open a gas turbine. In the demo data, use `ALDER-B1-GT1` or `ALDER-B1-GT2`. In the **Operations** group, set **Starts count** to `6200` and save.
+Open a gas turbine. In the demo data, use `ALDER-B1-GT1` or `ALDER-B1-GT2`, the two gas turbines of [Alder Creek](/docs/getting-started/the-example). In the **Operations** group, set **Starts count** to `6200` and save.
 
 A few seconds later, a purple proposal appears in the Inbox: *Frequent starts review for ALDER-B1-GT2 (6200 starts)*, with severity `high`. You can accept or reject it.
 
