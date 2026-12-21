@@ -469,3 +469,17 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 .docs-index-section + .docs-index-section { margin-top: 3rem; }
 .docs-index-section h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin-bottom: .35rem; scroll-margin-top: 5.5rem; }
 .docs-index-desc { color: var(--ink-soft); margin-bottom: 1.25rem; }
+
+/* Home: four pillars, and arrows between the transformation steps */
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 64rem) { .cards.four { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 52rem) { .cards.four { grid-template-columns: 1fr; } }
+.steps.flow { gap: 2.5rem; }
+.steps.flow li { position: relative; }
+.steps.flow li:not(:last-child)::after {
+  content: '→'; position: absolute; right: -1.85rem; top: 50%; transform: translateY(-50%);
+  color: var(--accent); font-size: 1.5rem; font-weight: 700;
+}
+@media (max-width: 52rem) {
+  .steps.flow li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -2.1rem; transform: translateX(-50%); }
+}

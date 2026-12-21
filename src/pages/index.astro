@@ -5,60 +5,44 @@ import { contactEmail } from '../data/site';
 
 const talkMailto = `mailto:${contactEmail}?subject=ArborSpace`;
 
-// One gap in the Alder Creek maintenance plan, seen by four actors
-const consequences = [
-  {
-    figure: '+3 days, +45 kUSD',
-    actor: 'Due diligence firm',
-    question: 'Is the seller’s maintenance plan credible?',
-    text: 'Planned at 12 days and 420 kUSD. Last time: 15 days and 465 kUSD.',
-  },
-  {
-    figure: '2.4% → 3%',
-    actor: 'Bank',
-    question: 'What does maintenance cost the output that repays the debt?',
-    text: '306 MW offline during the outage. The share of annual output lost depends on whose number you believe.',
-  },
-  {
-    figure: '22,000 MWh',
-    actor: 'Trader',
-    question: 'Which output have I sold that I will not be able to deliver?',
-    text: 'The volume to buy back if the inspection runs 15 days instead of 12.',
-  },
-  {
-    figure: '8% overdue',
-    actor: 'Operator',
-    question: 'Are my turbines on schedule?',
-    text: 'Gas turbine 2 has run past its inspection interval. The plan schedules it for 2027.',
-  },
+const problems = [
+  { title: 'Fragmented information', text: 'Knowledge is scattered across documents, databases and external systems.', icon: 'M4 6h6v5H4zM14 4h6v6h-6zM8 15h7v5H8z' },
+  { title: 'Knowledge silos', text: 'Critical expertise remains in the minds of individual experts.', icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 20c1-4 4-6 7-6s6 2 7 6' },
+  { title: 'Inconsistent assessments', text: 'Different experts may reach different conclusions, making assessments difficult to compare and reproduce.', icon: 'M6 4v16M18 4v16M6 9h5M13 15h5' },
 ];
-
-const how = [
-  { title: 'Your rules, written down.', text: 'Your analysts state what they check. The system applies it to every asset, every time.', icon: 'M8 4H5v16h3M16 4h3v16h-3M9 12h6' },
-  { title: 'Every figure has a path.', text: 'From the number back to the turbine, the maintenance record and the rule that produced it.', icon: 'M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17l10-10' },
-  { title: 'On your servers.', text: 'Deployed on your premises or in your own cloud, with code you can audit.', icon: 'M4 11l8-6 8 6v9H4zM10 20v-5h4v5' },
+const steps = [
+  { title: 'Connect', text: 'Bring together documents, data and existing knowledge.' },
+  { title: 'Structure', text: 'Organize information around business concepts, relationships and expert knowledge.' },
+  { title: 'Assess', text: 'Apply domain expertise to produce explainable findings and support decisions.' },
+];
+const useCases = [
+  { title: 'Energy Asset Assessment', text: 'Assess asset performance, technical risks and maintenance conditions.', href: '/solutions/energy-assets' },
+  { title: 'Technical Due Diligence', text: 'Structure evidence and expert assessments for complex projects.', href: '/solutions/energy-assets' },
+  { title: 'Investment Risk Assessment', text: 'Connect technical findings to investment decisions.', href: '/solutions/energy-assets' },
+  { title: 'Expert Knowledge Management', text: 'Capture, structure and reuse organizational expertise.', href: '/product/rules' },
+];
+const pillars = [
+  { title: 'Ontology', text: 'Your vocabulary, as objects and links.', icon: 'M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM19 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM7 17l10-10' },
+  { title: 'Data Integration', text: 'Documents, data and existing knowledge, brought together.', icon: 'M4 7h16M4 12h16M4 17h16' },
+  { title: 'Rules & Reasoning', text: 'Expert knowledge, written down and applied.', icon: 'M8 4H5v16h3M16 4h3v16h-3M9 12h6' },
+  { title: 'AI & Traceability', text: 'Every finding traces back to its source.', icon: 'M5 12l4 4 10-10' },
 ];
 ---
 <Base
-  title="ArborSpace: judge an asset you don't operate"
-  description="ArborSpace applies your analysts' own rules to someone else's data and shows where each conclusion comes from. For lenders, investors, traders and their advisers."
+  title="ArborSpace: turn complex information into trusted decisions"
+  description="ArborSpace helps expert organizations connect fragmented data, apply domain expertise and produce explainable assessments."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Knowledge for expert decisions</p>
-        <h1>Judge an asset you <em>don’t operate.</em></h1>
+        <h1>Turn complex information into <em>trusted decisions.</em></h1>
         <p class="hero-lead">
-          Understand, assess and verify plants you have never run, from someone else’s data.
-        </p>
-        <p class="hero-text">
-          ArborSpace connects documents, data and your experts’ own rules into one model of the
-          asset, so every assessment shows where it comes from. For lenders, investors, traders
-          and their advisers.
+          ArborSpace helps expert organizations connect fragmented data, apply domain expertise
+          and produce explainable assessments.
         </p>
         <div class="actions">
-          <a class="btn btn-primary btn-lg" href="/product">See the product →</a>
-          <a class="btn btn-outline btn-lg" href="/solutions/energy-assets">See an example</a>
+          <a class="btn btn-primary btn-lg" href="/product">Discover the platform →</a>
+          <a class="btn btn-outline btn-lg" href="#use-cases">Explore use cases</a>
         </div>
       </div>
       <ReviewWindow />
@@ -68,43 +52,77 @@ const how = [
   <section>
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Alder Creek</p>
-        <h2>One gap in the maintenance plan. Four consequences.</h2>
-        <p class="lead">
-          At Alder Creek, the 2027 inspection is planned at 12 days. The same inspection in 2025
-          took 15.
-        </p>
+        <p class="eyebrow">The problem</p>
+        <h2>Expert knowledge is difficult to scale.</h2>
       </div>
-      <div class="cards impact">
-        {consequences.map((c) => (
+      <div class="cards three">
+        {problems.map((p) => (
           <div class="card">
-            <p class="figure">{c.figure}</p>
-            <p class="who"><strong>{c.actor}:</strong> {c.question}</p>
-            <p>{c.text}</p>
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.icon} /></svg></span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
           </div>
         ))}
       </div>
-      <p class="fine">Illustrative data. Alder Creek is a fictional plant.</p>
     </div>
   </section>
 
   <section class="alt">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">How it gets there</p>
-        <h2>Your rules, applied to their data.</h2>
+        <p class="eyebrow">The transformation</p>
+        <h2>From fragmented information to structured expertise.</h2>
       </div>
-      <div class="cards three">
-        {how.map((h) => (
+      <ol class="steps flow">
+        {steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="use-cases">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Use cases</p>
+        <h2>Knowledge that drives better decisions.</h2>
+      </div>
+      <div class="cards">
+        {useCases.map((u) => (
+          <a class="card" href={u.href}>
+            <h3>{u.title}</h3>
+            <p>{u.text}</p>
+            <span class="more">Learn more →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Technology</p>
+        <h2>Built on a powerful knowledge architecture.</h2>
+        <p class="lead">
+          ArborSpace combines semantic data integration, ontology, expert rules and AI to
+          transform fragmented information into operational knowledge.
+        </p>
+      </div>
+      <div class="cards four">
+        {pillars.map((p) => (
           <div class="card">
-            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={h.icon} /></svg></span>
-            <h3>{h.title}</h3>
-            <p>{h.text}</p>
+            <span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={p.icon} /></svg></span>
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
           </div>
         ))}
       </div>
       <div class="actions">
-        <a class="btn btn-outline btn-lg" href="/product">See how it works</a>
+        <a class="btn btn-primary btn-lg" href="/product">Discover the ArborSpace platform →</a>
       </div>
     </div>
   </section>
