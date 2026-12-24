@@ -44,9 +44,9 @@ const actors = [
         <ol>
           <li><a href="#use-case">Use case</a></li>
           <li><a href="#example">Example</a></li>
-          <li><a href="#ontology">The ontology</a></li>
           <li><a href="#actors">The actors</a></li>
           <li><a href="#questions">The questions</a></li>
+          <li><a href="#ontology">The ontology</a></li>
         </ol>
       </nav>
       <article class="prose">
@@ -94,6 +94,42 @@ const actors = [
     <div class="wrap doc-layout">
       <div aria-hidden="true"></div>
       <article class="prose">
+        <h2 id="actors">The actors</h2>
+        <p>
+          The operator, the due diligence firm, the bank and the trader look at the same unit, but
+          each needs different data.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Actor</th><th scope="col">The data they need</th></tr>
+            </thead>
+            <tbody>
+              {actors.map((a) => (
+                <tr><th scope="row">{a.actor}</th><td>{a.data}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="questions">The questions</h2>
+        <p>
+          Each actor asks their own question. Brought together in one model, the data gives four
+          answers in a few clicks.
+        </p>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr><th scope="col">Actor</th><th scope="col">Their question</th><th scope="col">What they find at Alder Creek</th></tr>
+            </thead>
+            <tbody>
+              {actors.map((a) => (
+                <tr><th scope="row">{a.actor}</th><td>{a.question}</td><td>{a.finding}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
         <h2 id="ontology">The ontology</h2>
         <p>The ontology has three layers.</p>
 
@@ -137,42 +173,6 @@ const actors = [
           <li><strong>Not a fixed IT data model:</strong> the classes are data, which the firm evolves itself.</li>
           <li><strong>Not an AI that guesses:</strong> everything is declared, versioned and verifiable.</li>
         </ul>
-
-        <h2 id="actors">The actors</h2>
-        <p>
-          The operator, the due diligence firm, the bank and the trader look at the same unit, but
-          each needs different data.
-        </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr><th scope="col">Actor</th><th scope="col">The data they need</th></tr>
-            </thead>
-            <tbody>
-              {actors.map((a) => (
-                <tr><th scope="row">{a.actor}</th><td>{a.data}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="questions">The questions</h2>
-        <p>
-          Each actor asks their own question. Brought together in one model, the data gives four
-          answers in a few clicks.
-        </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr><th scope="col">Actor</th><th scope="col">Their question</th><th scope="col">What they find at Alder Creek</th></tr>
-            </thead>
-            <tbody>
-              {actors.map((a) => (
-                <tr><th scope="row">{a.actor}</th><td>{a.question}</td><td>{a.finding}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
       </article>
     </div>
   </section>
