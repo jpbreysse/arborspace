@@ -1,32 +1,51 @@
 ---
+// The same Alder Creek finding seen two ways: the rule that produces it, or the objects it is linked to
 import { examplePath } from '../data/site';
+
+interface Props { show: 'rule' | 'path'; }
+const { show } = Astro.props;
 ---
 <div class="example">
-  <div class="example-grid">
-    <div>
-      <p class="eyebrow">Example</p>
-      <h3>One reading, five connected objects.</h3>
-      <p>
-        A vibration above 8.2&nbsp;mm/s on a class 7F gas turbine generates a finding. That
-        finding is linked to the asset, the site, the engagement and the lender concerned, along
-        with the rule that produced it.
-      </p>
-    </div>
-    <figure class="rule-card" aria-label="The rule that produces the finding">
-<pre><b>rule</b>   VIB-002 (version 3)
-<b>if</b>     asset.class = GAS-TURBINE-7F
-<b>and</b>    bearing_vibration > 8.2 mm/s
-<b>then</b>   finding "Vibration above threshold"
+  {show === 'rule' ? (
+    <div class="example-grid">
+      <div>
+        <p class="eyebrow">Example</p>
+        <h3>A turbine overdue for inspection.</h3>
+        <p>
+          The manufacturer asks for an inspection every 15,000 hours. At Alder Creek, a fictional power
+          plant, GT2 has run 16,200 hours since the last one. The rule raises a finding, and an engineer
+          decides what to do with it.
+        </p>
+      </div>
+      <figure class="rule-card" aria-label="The rule that produces the finding">
+<pre><b>rule</b>   MNT-007 (version 3)
+<b>if</b>     asset.model = AT-700F
+<b>and</b>    hours_since_inspection > 15,000
+<b>then</b>   finding "Inspection interval exceeded"
        reviewed by a senior engineer</pre>
-      <figcaption>Illustrative example.</figcaption>
-    </figure>
-  </div>
-  <ol class="path" aria-label="Relationship path of the finding">
-    {examplePath.map((step) => (
-      <li>
-        <span class="node"><small>{step.kind}</small>{step.label}</span>
-        {step.edge && <span class="edge">{step.edge}</span>}
-      </li>
-    ))}
-  </ol>
+        <figcaption>Illustrative example.</figcaption>
+      </figure>
+    </div>
+  ) : (
+    <Fragment>
+      <div class="example-grid">
+        <div>
+          <p class="eyebrow">Example</p>
+          <h3>One finding, four connected objects.</h3>
+        </div>
+        <p>
+          At Alder Creek, a fictional power plant, the turbine GT2 is overdue for inspection. The
+          ontology links that finding to the turbine, the plant, the engagement and the bank concerned.
+        </p>
+      </div>
+      <ol class="path" aria-label="Relationship path of the finding">
+        {examplePath.map((step) => (
+          <li>
+            <span class="node"><small>{step.kind}</small>{step.label}</span>
+            {step.edge && <span class="edge">{step.edge}</span>}
+          </li>
+        ))}
+      </ol>
+    </Fragment>
+  )}
 </div>

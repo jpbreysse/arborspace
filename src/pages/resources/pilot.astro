@@ -1,5 +1,42 @@
 ---
 import Page from '../../layouts/Page.astro';
+
+// The steps of a project, in order, for a due diligence firm.
+const project = [
+  {
+    when: 'Weeks 1–2',
+    title: 'Choose the questions',
+    text: 'Pick three questions your reports must answer every time. They set the scope of everything that follows.',
+    example: 'Does the seller’s maintenance plan hold up?',
+  },
+  {
+    title: 'Customise the ontology',
+    text: 'Start from the ArborSpace model. Rename it in your firm’s words and add only what the questions need.',
+    example: 'GT1, its turbine model, its planned and completed inspections.',
+  },
+  {
+    title: 'Connect the external data',
+    text: 'Find where each piece of data sits, who owns it and how far it can be trusted, then link it to the model.',
+    example: 'The seller’s plan, the operator’s inspection history, the manufacturer’s intervals.',
+  },
+  {
+    title: 'Define the rules',
+    text: 'Write the first fifteen: what your senior engineers check, and the threshold at which they react.',
+    example: 'Flag any planned outage more than 10% away from comparable ones.',
+  },
+  {
+    when: 'Weeks 3–6',
+    title: 'Run it on your engagements',
+    text: 'Apply the rules to real files. Your engineers approve or reject each finding, and the rules improve.',
+    example: 'GT1: 12 days planned, 15 days in 2025. The engineer decides whether it goes into the report.',
+  },
+  {
+    when: 'Week 6',
+    title: 'Decide what comes next',
+    text: 'Is the captured memory worth extending to the rest of the firm? Judge by the findings your engineers kept.',
+    example: 'Next question: what does the outage mean for the debt?',
+  },
+];
 ---
 <Page
   title="Pilot program"
@@ -8,13 +45,47 @@ import Page from '../../layouts/Page.astro';
   heading="Six weeks, fifteen rules, your own engagements."
   lead="We propose a six-week pilot on a narrow scope of the firm. A pilot is measured in weeks, not in a transformation programme."
 >
-  <section>
+  <section class="alt" id="why">
     <div class="wrap">
-      <ol class="steps">
-        <li><h3>Weeks 1–2</h3><p>Write the first fifteen rules, starting from three questions put to your experts.</p></li>
-        <li><h3>Weeks 3–6</h3><p>Apply them to your own engagements, with every finding reviewed by your experts.</p></li>
-        <li><h3>Week 6</h3><p>Decide: is the captured memory worth extending to the rest of the firm?</p></li>
+      <div class="section-head">
+        <h2>Start with one decision that matters.</h2>
+        <p class="lead">
+          Your firm already has the facts, the experience and the past reports. What is missing is
+          the link between them and the decisions you make. In six weeks, a pilot builds that link
+          on a narrow scope and tests it on a real engagement.
+        </p>
+        <p class="lead">
+          At the end, you have a model in your firm’s words, fifteen rules tested by your engineers,
+          and real findings to decide whether to go further.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>The steps of a project.</h2>
+        <p class="lead">
+          From the first question to the decision. The example is a due diligence firm
+          reviewing <a href="/solutions/energy-assets#case">Alder Creek</a>, a fictional gas-fired power plant.
+        </p>
+      </div>
+      <ol class="plan">
+        {project.map((p) => (
+          <li>
+            <p class="plan-when">{p.when}</p>
+            <div class="plan-body">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+            <p class="plan-example"><span>At Alder Creek</span>{p.example}</p>
+          </li>
+        ))}
       </ol>
+      <div class="actions">
+        <a class="btn btn-outline btn-lg" href="/product/deployment">What your IT team needs to know →</a>
+      </div>
     </div>
   </section>
 </Page>

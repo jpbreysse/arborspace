@@ -1,15 +1,95 @@
 ---
 import Page from '../../layouts/Page.astro';
 import WorkedExample from '../../components/WorkedExample.astro';
+
+const parts = [
+  { title: 'Objects', text: 'The things your experts talk about: a turbine, a plant, an engagement, a lender. Each one belongs to a class.', example: 'GT2 is an object of the class “gas turbine”.' },
+  { title: 'Properties', text: 'What you know about each object: a capacity, a date, an hour count.', example: 'GT2 has run 16,200 hours since its last inspection.' },
+  { title: 'Links', text: 'How objects relate to each other. Every link has a type, so its meaning is never guessed.', example: 'GT2 is installed at Alder Creek.' },
+];
+const links = [
+  { kind: 'Physical', example: 'GT2 feeds a steam generator, which feeds the steam turbine.', use: 'What else stops if this machine stops?' },
+  { kind: 'Manufacturer', example: 'GT2 is an AT-700F.', use: 'What happened on other machines of the same model?' },
+  { kind: 'Contractual', example: 'The engagement covers Alder Creek.', use: 'Which engagements does this affect?' },
+  { kind: 'Financial', example: 'The lender finances the plant.', use: 'Who carries the risk?' },
+];
 ---
 <Page
   title="Ontology"
-  description="ArborSpace turns raw tables into linked business objects, starting from a domain model you adapt rather than build."
+  description="An ontology describes the things your firm works with and how they are linked. ArborSpace ships with a first model that you adapt."
   eyebrow="Product · Ontology"
   heading="Your vocabulary, as objects and links."
-  lead="The ontology turns raw tables into business objects (an asset, an engagement, a supplier, a site) linked together, which teams and agents act on directly."
+  lead="An ontology is a map of what your firm works with: the things that matter, what you know about them, and how they are linked."
 >
-  <section>
+  <section id="what">
+    <div class="wrap split">
+      <div class="prose">
+        <h2>Why a table is not enough</h2>
+        <p>
+          A table can tell you that “ALDER-B1-GT2” has run 16,200 hours. It does not tell you that this
+          is a gas turbine, that its manufacturer asks for an inspection every 15,000 hours, or that a
+          bank depends on the plant it runs in.
+        </p>
+        <p>An engineer knows all that. The ontology writes it down.</p>
+      </div>
+      <div class="prose">
+        <h2>What it makes possible</h2>
+        <p>
+          Once the links exist, you can follow them. A question can start from a turbine and end at a
+          loan, even if no single document describes the whole path.
+        </p>
+        <p>
+          Everyone also uses the same words for the same things, whether they work on the machines, the
+          contracts or the financing.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="parts">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What it is made of</p>
+        <h2>Objects, properties and links.</h2>
+      </div>
+      <div class="cards three">
+        {parts.map((p) => (
+          <div class="card">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+            <p class="card-example">{p.example}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="links">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Links</p>
+        <h2>Each type of link answers a different question.</h2>
+        <p class="lead">
+          The examples come from <a href="/solutions/energy-assets#case">Alder Creek</a>, a fictional
+          power plant.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table stack">
+          <thead><tr><th scope="col">Type</th><th scope="col">Example</th><th scope="col">Question it helps answer</th></tr></thead>
+          <tbody>
+            {links.map((l) => <tr><th scope="row">{l.kind}</th><td>{l.example}</td><td>{l.use}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="example">
+    <div class="wrap"><WorkedExample show="path" /></div>
+  </section>
+
+  <section id="yours">
     <div class="wrap split">
       <div class="prose">
         <h2>Not a blank page</h2>
@@ -24,17 +104,16 @@ import WorkedExample from '../../components/WorkedExample.astro';
         </p>
       </div>
       <div class="prose">
-        <h2>What the firm declares</h2>
-        <ul>
-          <li><strong>Asset classes</strong>, such as a class 7F gas turbine.</li>
-          <li><strong>Engagements</strong>, such as a technical due diligence.</li>
-          <li><strong>Stakeholders</strong>, such as the lender financing an asset.</li>
-          <li><strong>Relationships</strong> between them: installed at, assessed in, delivered to.</li>
-        </ul>
+        <h2>Yours to change</h2>
+        <p>
+          Classes are data, not a fixed IT model. Your firm renames them, adds its own and removes what
+          it does not need.
+        </p>
+        <p>
+          The ontology says what exists. <a href="/product/rules">Rules</a> then say what to check.
+        </p>
+        <p><a href="/docs/getting-started/concepts">Read the concepts in the docs →</a></p>
       </div>
     </div>
-  </section>
-  <section class="alt">
-    <div class="wrap"><WorkedExample /></div>
   </section>
 </Page>

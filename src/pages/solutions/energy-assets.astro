@@ -7,173 +7,142 @@ const actors = [
   {
     actor: 'Operator',
     question: 'Are my turbines on schedule?',
+    answer: 'Not GT2. It has run 8% past its inspection interval, and the plan leaves it until 2027.',
     data: 'Hour counters, last inspection, manufacturer interval',
-    finding: 'Gas turbine 2 has run 8% past its inspection interval, while the plan schedules it for 2027.',
   },
   {
     actor: 'Due diligence firm',
     question: 'Is the seller’s maintenance plan credible?',
+    answer: 'It is optimistic. The GT1 inspection is planned at 12 days and 420 kUSD; the same inspection in 2025 took 15 days and cost 465 kUSD.',
     data: 'Planned schedule, completed inspections, actual durations and costs',
-    finding: 'The 2027 inspection is planned at 12 days and 420 kUSD; the same one in 2025 took 15 days and cost 465 kUSD.',
   },
   {
     actor: 'Bank',
     question: 'What does maintenance cost the output that repays the debt?',
+    answer: 'The GT1 outage takes 3% of annual output if it lasts as long as in 2025, against 2.4% in the plan.',
     data: 'Unit capacity, 2×1 configuration, production plan',
-    finding: '306 MW lost during the outage: 2.4% of annual output according to the plan, 3% according to history.',
   },
   {
     actor: 'Trader',
-    question: 'Which output have I sold that I will not be able to deliver, and when?',
-    data: 'Outage calendar, lost capacity, forward sales, price curve over the period',
-    finding: 'About 22,000 MWh to buy back if the inspection takes 15 days instead of 12.',
+    question: 'What have I sold that I will not be able to deliver?',
+    answer: 'About 22,000 MWh to buy back if the GT1 inspection takes those three extra days.',
+    data: 'Outage calendar, lost capacity, forward sales, price curve',
   },
+];
+
+// From an expert's reflex to a reviewed conclusion
+const steps = [
+  {
+    title: 'An expert writes the rule',
+    text: 'A senior engineer has seen outages overrun before. The check they make by reflex becomes a rule: “Compare every planned outage with similar ones already completed on the same model. Flag any gap above 10%.”',
+  },
+  {
+    title: 'The rule raises a finding',
+    text: 'At Alder Creek it fires on its own: the GT1 inspection took 25% longer last time than the plan allows. The finding shows the records it comes from.',
+  },
+  {
+    title: 'An engineer decides',
+    text: 'The engineer in charge approves or rejects the finding. Nothing goes into the report without that decision.',
+  },
+];
+
+const layers = [
+  { title: 'The vocabulary', text: 'What exists: turbines, sites and equipment models, but also engagements, lenders and operators.' },
+  { title: 'The links', text: 'How it holds together: a gas turbine feeds a boiler, belongs to a model, and sits in a plant that a lender finances.' },
+  { title: 'The rules', text: 'What a senior engineer checks, written down, versioned and applied to every new plan.' },
 ];
 ---
 <Page
   title="Ontology for Energy Assets"
-  description="An ontology for energy assets: assets, findings, engagements and lenders, connected and reviewable."
+  description="An ontology for the energy world: your assets, the people who run and finance them, and the rules your experts apply, in one model."
   eyebrow="Solutions · Ontology for Energy Assets"
   heading="Turn engineering expertise into better asset decisions."
-  lead="ArborSpace ships with a first domain model for energy assets and due diligence engagements, so the firm starts from its own vocabulary, not from a blank page."
+  lead="An ontology for the energy world: your assets, the people who run and finance them, and the rules your experts apply, in one model."
 >
-  <section>
-    <div class="wrap doc-layout">
-      <nav class="doc-toc" aria-label="Contents">
-        <p class="eyebrow">Contents</p>
-        <ol>
-          <li><a href="#use-case">Use case</a></li>
-          <li><a href="#example">Example</a></li>
-          <li><a href="#actors">The actors</a></li>
-          <li><a href="#questions">The questions</a></li>
-          <li><a href="#ontology">The ontology</a></li>
-        </ol>
-      </nav>
-      <article class="prose">
-        <h2 id="use-case">Use case</h2>
-        <p>
-          An engineering firm is appointed as independent engineer on Alder Creek, a 612 MW
-          combined-cycle power plant (a fictional case). The seller provides a maintenance plan;
-          the lenders want to know whether it is credible and what it means for debt repayment.
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>One shared model for energy assets.</h2>
+        <p class="lead">
+          An energy asset is never just a machine. A turbine belongs to a plant, follows a
+          maintenance plan, produces power that is sold, and helps repay a debt. Today, each of
+          these facts sits in a different file, with a different team.
         </p>
-        <p>
-          The ontology lets ArborSpace connect the plan, the equipment, the history and the
-          financial model, apply the checks the firm’s senior engineers always make, and submit
-          the conclusions to the engineer in charge.
+        <p class="lead">
+          The ArborSpace ontology describes them and links them in one place. Operators, due
+          diligence firms, banks and traders can then ask their own questions of the same model.
         </p>
-
-        <h3>Rules the experts have already learned</h3>
-        <p>
-          Over the years, the firm’s senior engineers have seen the same traps come back from one
-          engagement to the next. Each time, they learned a check that they now make by reflex.
-          These checks live in their heads and in old reports; ArborSpace writes them down as
-          rules, so they apply to every new plan, whoever does the review.
-        </p>
-        <div class="callout">
-          <p class="eyebrow">Example: an optimistic outage</p>
-          <p>
-            On a past engagement, a seller planned a gas turbine inspection at 12 days. The
-            senior engineer knew that on this turbine model it always took longer, and the outage
-            did overrun. Since then, the firm checks it every time: <strong>“every planned outage
-            duration is compared with similar outages already completed on the same model; any
-            gap above 10% is flagged.”</strong>
-          </p>
-          <p>
-            At Alder Creek, the rule fires on its own. The 2027 inspection is planned at 12 days
-            and 420 kUSD; the same inspection in 2025 took 15 days and cost 465 kUSD. ArborSpace
-            raises the finding, shows where it comes from, and the engineer in charge decides
-            whether it goes into the report.
-          </p>
-        </div>
-
-      </article>
+      </div>
     </div>
   </section>
+
+  <section class="alt" id="ontology">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">The ontology</p>
+        <h2>An ontology you adapt, not a blank page.</h2>
+        <p class="lead">
+          ArborSpace ships with a first model for energy assets and due diligence. Your firm
+          evolves it itself, and your reports stay where they are.
+        </p>
+      </div>
+      <div class="cards three">
+        {layers.map((l) => (
+          <div class="card">
+            <h3>{l.title}</h3>
+            <p>{l.text}</p>
+          </div>
+        ))}
+      </div>
+      <div class="actions">
+        <a class="btn btn-outline btn-lg" href="/product/ontology">How the ontology works →</a>
+      </div>
+    </div>
+  </section>
+
   <PlantExample />
-  <section>
-    <div class="wrap doc-layout">
-      <div aria-hidden="true"></div>
-      <article class="prose">
-        <h2 id="actors">The actors</h2>
-        <p>
-          The operator, the due diligence firm, the bank and the trader look at the same unit, but
-          each needs different data.
+
+  <section class="alt" id="answers">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who it answers</p>
+        <h2>Four actors, four answers.</h2>
+        <p class="lead">
+          The operator, the due diligence firm, the bank and the trader look at the same plant.
+          Each gets an answer to their own question from the same model.
         </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr><th scope="col">Actor</th><th scope="col">The data they need</th></tr>
-            </thead>
-            <tbody>
-              {actors.map((a) => (
-                <tr><th scope="row">{a.actor}</th><td>{a.data}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      </div>
+      <div class="cards answers">
+        {actors.map((a) => (
+          <div class="card">
+            <p class="eyebrow">{a.actor}</p>
+            <h3>{a.question}</h3>
+            <p>{a.answer}</p>
+            <p class="sources"><span>Data used</span>{a.data}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <h2 id="questions">The questions</h2>
-        <p>
-          Each actor asks their own question. Brought together in one model, the data gives four
-          answers in a few clicks.
+  <section id="rule">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Where the answer comes from</p>
+        <h2>Your senior engineers’ checks, on every plan.</h2>
+        <p class="lead">
+          These checks live in people’s heads and in old reports. ArborSpace writes them down as
+          rules, so they apply whoever does the review.
         </p>
-        <div class="table-scroll">
-          <table class="data-table">
-            <thead>
-              <tr><th scope="col">Actor</th><th scope="col">Their question</th><th scope="col">What they find at Alder Creek</th></tr>
-            </thead>
-            <tbody>
-              {actors.map((a) => (
-                <tr><th scope="row">{a.actor}</th><td>{a.question}</td><td>{a.finding}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-
-        <h2 id="ontology">The ontology</h2>
-        <p>The ontology has three layers.</p>
-
-        <h3><span class="layer-num">1</span> The vocabulary: what exists</h3>
-        <p>The classes of objects in the firm’s business:</p>
-        <ul>
-          <li><strong>Assets:</strong> site, gas turbine, steam turbine, heat recovery steam generator, generator, equipment model, manufacturer.</li>
-          <li><strong>Engagements:</strong> due diligence engagement, independent engineer’s report (IER), portfolio.</li>
-          <li><strong>Parties:</strong> lender, sponsor, operator.</li>
-        </ul>
-
-        <h3><span class="layer-num">2</span> The links: how it holds together</h3>
-        <p>Typed relations, which are never confused with one another:</p>
-        <ul>
-          <li>“GT1 feeds HRSG1” is a <strong>physical</strong> link.</li>
-          <li>“GT1 is a 7F model” is a <strong>manufacturer</strong> link.</li>
-          <li>“The engagement covers the site” and “the lender finances the project” are <strong>contractual and financial</strong> links.</li>
-        </ul>
-        <p>These links are what lead from an inspection to its effect on the debt.</p>
-
-        <h3><span class="layer-num">3</span> The rules: what a senior engineer checks</h3>
-        <p>
-          For example, “every planned outage duration is compared with similar outages already
-          completed”, or “every maintenance deferral requires a signed approval”. Each rule
-          produces findings that an engineer validates.
-        </p>
-
-        <div class="callout">
-          <p class="eyebrow">The example that makes it concrete</p>
-          <p>
-            A line in the maintenance plan (“GT1 inspection, 12 days”) says nothing on its own. The
-            ontology knows that GT1 feeds a boiler that feeds the shared steam turbine. It deduces
-            that the unit loses 306 MW, not a third of its output, and knows which lender carries
-            that risk. No document in the data room contains this path; the ontology does.
-          </p>
-        </div>
-
-        <h3>What it is not</h3>
-        <ul>
-          <li><strong>Not a document store:</strong> the reports stay where they are.</li>
-          <li><strong>Not a fixed IT data model:</strong> the classes are data, which the firm evolves itself.</li>
-          <li><strong>Not an AI that guesses:</strong> everything is declared, versioned and verifiable.</li>
-        </ul>
-      </article>
+      </div>
+      <ol class="steps flow">
+        {steps.map((s) => (
+          <li>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 </Page>

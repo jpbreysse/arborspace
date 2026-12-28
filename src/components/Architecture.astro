@@ -1,0 +1,37 @@
+---
+// Functional architecture, from data sources to outcomes. Traceability runs along every step,
+// and expert decisions flow back into the knowledge layer.
+const layer = [
+  { title: 'Ontology', text: 'Business objects and relationships' },
+  { title: 'Rules', text: 'Expert knowledge and logic' },
+  { title: 'AI', text: 'Assistance and semantic matching' },
+];
+---
+<figure class="arch" aria-label="ArborSpace functional architecture in five steps">
+  <div class="arch-flow">
+    <p class="arch-phase">Connect</p>
+    <div class="arch-stack">
+      <div class="arch-box"><strong>1. Data sources</strong><span>Documents · Databases · APIs · External systems</span></div>
+      <p class="arch-arrow" aria-hidden="true">↓</p>
+      <div class="arch-box"><strong>2. Data integration and mapping</strong><span>Extraction · Normalisation · Entity resolution</span></div>
+      <p class="arch-arrow" aria-hidden="true">↓</p>
+    </div>
+    <p class="arch-phase">Structure</p>
+    <div class="arch-stack">
+      <div class="arch-box arch-core">
+        <strong>3. ArborSpace knowledge layer</strong>
+        <ul>
+          {layer.map((l) => <li><b>{l.title}</b><span>{l.text}</span></li>)}
+        </ul>
+      </div>
+      <p class="arch-arrow"><span aria-hidden="true">↓</span><span class="arch-back"><span aria-hidden="true">↑ </span>Each decision enriches the model</span></p>
+    </div>
+    <p class="arch-phase">Decide</p>
+    <div class="arch-stack">
+      <div class="arch-box arch-out"><strong>4. Expert review</strong><span>Findings · Validation · Decisions</span></div>
+      <p class="arch-arrow" aria-hidden="true">↓</p>
+      <div class="arch-box arch-out"><strong>5. Business outcomes</strong><span>Due diligence · Risk assessment · Reports</span></div>
+    </div>
+  </div>
+  <p class="arch-trace"><strong>Traceability</strong><span>Evidence and provenance, from the source to the report</span></p>
+</figure>

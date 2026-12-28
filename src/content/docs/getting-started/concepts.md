@@ -28,7 +28,7 @@ The classes are data, not a fixed IT model: the firm evolves them itself.
 A link is a typed relation between two objects. Links are never confused with one another:
 
 - “GT1 feeds HRSG1” is a **physical** link.
-- “GT1 is a 7F model” is a **manufacturer** link.
+- “GT1 is an AT-700F model” is a **manufacturer** link.
 - “The engagement covers the site” and “the lender finances the project” are **contractual and financial** links.
 
 Links are what lead from an inspection to its effect on the debt.

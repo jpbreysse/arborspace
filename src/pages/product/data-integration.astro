@@ -1,0 +1,80 @@
+---
+import Page from '../../layouts/Page.astro';
+
+const sources = [
+  { title: 'Documents', text: 'Maintenance plans, inspection reports, manufacturer manuals.' },
+  { title: 'Databases', text: 'Asset registers, operating hours, past engagements.' },
+  { title: 'APIs', text: 'Data that other applications already publish.' },
+  { title: 'External systems', text: 'The systems of your clients, operators and partners.' },
+];
+const steps = [
+  { title: 'Extraction', text: 'Take the useful facts out of each source: a date, a duration, an hour count, a cost.' },
+  { title: 'Normalisation', text: 'Put them in the same units, formats and names, so they can be compared.' },
+  { title: 'Entity resolution', text: 'Recognise when several sources describe the same thing, and attach the facts to one object.' },
+];
+// Fictional example: three sources, three names, one turbine
+const records = [
+  { source: 'Seller’s maintenance plan', name: 'Gas Turbine 2', fact: 'Next inspection in 2027' },
+  { source: 'Hour counters', name: 'ALDER-B1-GT2', fact: '16,200 hours since the last inspection' },
+  { source: 'Manufacturer’s manual', name: 'AT-700F', fact: 'Inspect every 15,000 hours' },
+];
+---
+<Page
+  title="Data integration"
+  description="ArborSpace brings documents, databases, APIs and external systems into one model, and keeps the source of every fact."
+  eyebrow="Product · Data integration"
+  heading="Your sources, brought into one model."
+  lead="ArborSpace extracts the facts from the sources you already have, makes them comparable, and links them to the right objects in the ontology."
+>
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Data sources</p>
+        <h2>Start from what you have.</h2>
+      </div>
+      <div class="cards four">
+        {sources.map((s) => <div class="card"><h3>{s.title}</h3><p>{s.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Integration and mapping</p>
+        <h2>From files to facts you can compare.</h2>
+      </div>
+      <ol class="steps flow">
+        {steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Example</p>
+        <h2>Three sources, one turbine.</h2>
+        <p class="lead">
+          At <a href="/solutions/energy-assets#case">Alder Creek</a>, a fictional power plant, no single
+          source says that GT2 is overdue for inspection. Together, they do.
+        </p>
+      </div>
+      <div class="table-scroll">
+        <table class="data-table stack">
+          <thead><tr><th scope="col">Source</th><th scope="col">What it calls it</th><th scope="col">What it says</th></tr></thead>
+          <tbody>
+            {records.map((r) => <tr><th scope="row">{r.source}</th><td>{r.name}</td><td>{r.fact}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="table-result">
+        <strong>In the model:</strong> GT2, an AT-700F turbine, is 8% past its inspection interval, and
+        the plan leaves the inspection until 2027. Each fact keeps a link to its source.
+      </p>
+      <div class="actions">
+        <a class="btn btn-outline btn-lg" href="/product/ontology">Next: the ontology →</a>
+      </div>
+    </div>
+  </section>
+</Page>

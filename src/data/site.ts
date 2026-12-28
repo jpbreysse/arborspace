@@ -13,9 +13,10 @@ export const nav: NavGroup[] = [
     label: 'Product',
     items: [
       { label: 'Overview', href: '/product', description: 'How ArborSpace fits together' },
+      { label: 'Data integration', href: '/product/data-integration', description: 'Your sources, brought into one model' },
       { label: 'Ontology', href: '/product/ontology', description: 'Your vocabulary, as objects and links' },
       { label: 'Rules', href: '/product/rules', description: 'Expert knowledge, written down and applied' },
-      { label: 'Review queue', href: '/product/review-queue', description: 'Every finding checked by an expert' },
+      { label: 'Expert review', href: '/product/review-queue', description: 'Every finding checked by an expert' },
       { label: 'Deployment', href: '/product/deployment', description: 'On your premises or in your own cloud' },
     ],
   },
@@ -48,9 +49,9 @@ export const nav: NavGroup[] = [
 
 // The worked example used on several pages: a finding and what it is linked to
 export const examplePath = [
-  { kind: 'Finding', label: 'Vibration above 8.2 mm/s', edge: 'concerns' },
-  { kind: 'Asset', label: 'Class 7F gas turbine', edge: 'installed at' },
-  { kind: 'Site', label: 'Combined-cycle power plant', edge: 'assessed in' },
+  { kind: 'Finding', label: 'Inspection interval exceeded', edge: 'concerns' },
+  { kind: 'Asset', label: 'GT2, gas turbine', edge: 'installed at' },
+  { kind: 'Site', label: 'Alder Creek power plant', edge: 'assessed in' },
   { kind: 'Engagement', label: 'Technical due diligence', edge: 'delivered to' },
-  { kind: 'Lender', label: 'The bank financing the asset', edge: '' },
+  { kind: 'Lender', label: 'The bank financing the plant', edge: '' },
 ];

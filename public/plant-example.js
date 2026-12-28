@@ -1,4 +1,4 @@
-// Interactive "one plant, one model, three questions" example (src/components/PlantExample.astro).
+// Interactive Alder Creek example (src/components/PlantExample.astro).
 (() => {
   if (!document.getElementById('plant-q')) return;
   const Q = {
