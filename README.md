@@ -30,6 +30,11 @@ npm run build    # génère dist/
 
 Pour ajouter une page au menu : créer le fichier dans `src/pages/`, puis ajouter une ligne dans `nav` de `src/data/site.ts`.
 
+## News
+
+- Un article = un fichier Markdown dans `src/content/news/<nom>.md`, publié à l'adresse `/news/<nom>`.
+- En-tête du fichier : `title`, `description` et `date` (`AAAA-MM-JJ`). La page `/news` les liste du plus récent au plus ancien.
+
 ## Déploiement Scalingo
 
 Le dépôt contient déjà la configuration :

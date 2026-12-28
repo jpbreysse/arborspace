@@ -5,7 +5,7 @@ audience: IT teams
 order: 1
 ---
 
-ArborSpace is deployed in your Azure subscription, on a **vendor-operated, customer-hosted** model: the source code stays with ArborSpace, and only the container image is delivered. This page walks through the reference deployment. For an overview, see [Deployment](/product/deployment).
+This page is for firms that host ArborSpace themselves; with the SaaS version, there is nothing to deploy. ArborSpace is deployed in your Azure subscription, on a **vendor-operated, customer-hosted** model: the source code stays with ArborSpace, and only the container image is delivered. This page walks through the reference deployment. For an overview, see [Deployment](/product/deployment).
 
 ## What gets deployed
 

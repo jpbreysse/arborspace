@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import { render } from 'astro:content';
+import { getNews, formatDate } from '../../lib/news';
+
+export async function getStaticPaths() {
+  const news = await getNews();
+  return news.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+---
+<Page
+  title={article.data.title}
+  description={article.data.description}
+  eyebrow="News"
+  heading={article.data.title}
+  lead={article.data.description}
+  meta={formatDate(article.data.date)}
+>
+  <section>
+    <div class="wrap">
+      <article class="prose">
+        <Content />
+        <p class="news-back"><a href="/news">← All news</a></p>
+      </article>
+    </div>
+  </section>
+</Page>

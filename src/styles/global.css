@@ -570,3 +570,20 @@ a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
 @media (max-width: 52rem) {
   .steps.flow li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -2.1rem; transform: translateX(-50%); }
 }
+
+/* News */
+.news-list { list-style: none; max-width: 60rem; border-top: 1px solid var(--line); }
+.news-list li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); }
+.news-list time { font-family: var(--mono); font-size: .85rem; color: var(--ink-soft); padding-top: .3rem; }
+.news-list h2 { font-size: 1.4rem; margin-bottom: .5rem; }
+.news-list h2 a { text-decoration: none; }
+.news-list h2 a:hover { color: var(--accent); }
+.news-list p { margin: 0; color: var(--ink-soft); }
+.news-back { margin-top: 2.5rem; }
+@media (max-width: 52rem) { .news-list li { grid-template-columns: minmax(0, 1fr); gap: .5rem; } }
+
+/* Tables in a bordered frame need no outer margin; stacked cells can repeat their column name on phones */
+.prose .table-scroll .data-table { margin: 0; }
+@media (max-width: 40rem) {
+  .data-table.stack td[data-label]::before { content: attr(data-label); display: block; margin-top: .4rem; font-family: var(--mono); font-size: .7rem; font-weight: 500; letter-spacing: .06em; color: var(--ink-soft); }
+}

@@ -1,0 +1,30 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getNews, formatDate, isoDate } from '../../lib/news';
+
+const news = await getNews();
+---
+<Page
+  title="News"
+  description="News from ArborSpace: product updates and ideas on knowledge, rules and decisions."
+  eyebrow="Company · News"
+  heading="News"
+  lead="What we are building, and what we are learning along the way."
+  cta={false}
+>
+  <section>
+    <div class="wrap">
+      <ul class="news-list">
+        {news.map((n) => (
+          <li>
+            <time datetime={isoDate(n.data.date)}>{formatDate(n.data.date)}</time>
+            <div>
+              <h2><a href={`/news/${n.id}`}>{n.data.title}</a></h2>
+              <p>{n.data.description}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Page>

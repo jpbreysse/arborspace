@@ -17,7 +17,7 @@ export const nav: NavGroup[] = [
       { label: 'Ontology', href: '/product/ontology', description: 'Your vocabulary, as objects and links' },
       { label: 'Rules', href: '/product/rules', description: 'Expert knowledge, written down and applied' },
       { label: 'Expert review', href: '/product/review-queue', description: 'Every finding checked by an expert' },
-      { label: 'Deployment', href: '/product/deployment', description: 'On your premises or in your own cloud' },
+      { label: 'Deployment', href: '/product/deployment', description: 'SaaS, your own cloud or your premises' },
     ],
   },
   {
@@ -43,6 +43,7 @@ export const nav: NavGroup[] = [
     label: 'Company',
     items: [
       { label: 'About', href: '/company/about', description: 'Why we are building ArborSpace' },
+      { label: 'News', href: '/news', description: 'Product updates and ideas' },
     ],
   },
 ];

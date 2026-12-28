@@ -2,7 +2,15 @@
 import Page from '../../layouts/Page.astro';
 import { pilotMailto } from '../../data/site';
 
-// What a client's IT team asks before a pilot
+// SaaS compared with a deployment hosted by the client
+const options = [
+  { q: 'Who hosts it?', saas: 'ArborSpace.', own: 'You.' },
+  { q: 'Where is your data?', saas: 'On infrastructure managed by ArborSpace.', own: 'On your own systems. Nothing leaves your network.' },
+  { q: 'Who installs updates?', saas: 'ArborSpace.', own: 'You decide when to deploy each new version.' },
+  { q: 'What do you need?', saas: 'A browser.', own: 'A container host and a PostgreSQL database.' },
+];
+
+// What a client's IT team asks before hosting ArborSpace
 const faq = [
   { q: 'Who operates it?', a: 'You, or ArborSpace on your infrastructure, with access you grant and can revoke.' },
   { q: 'How do updates arrive?', a: 'As a new image pushed to your registry. You decide when to deploy it.' },
@@ -14,10 +22,10 @@ const faq = [
 ---
 <Page
   title="Deployment"
-  description="ArborSpace runs in your environment: three container components, on your premises or in your own cloud. No data leaves your network."
+  description="Use ArborSpace as SaaS, or run it in your own cloud or on your premises. If you host it, no data leaves your network."
   eyebrow="Product · Deployment"
-  heading="On your premises, or in your own cloud."
-  lead="ArborSpace runs in your environment, with code your team can audit. Nothing leaves your network."
+  heading="As SaaS, in your own cloud, or on your premises."
+  lead="You choose who runs ArborSpace and where your data lives. The application is the same."
   cta={false}
 >
   <section>
@@ -25,15 +33,45 @@ const faq = [
       <nav class="doc-toc" aria-label="Contents">
         <p class="eyebrow">Contents</p>
         <ol>
+          <li><a href="#options">Three ways to use it</a></li>
+          <li><a href="#compare">What changes</a></li>
           <li><a href="#installed">What gets installed</a></li>
-          <li><a href="#where">Where it runs</a></li>
           <li><a href="#network">What leaves your network</a></li>
           <li><a href="#questions">Questions your IT team will ask</a></li>
           <li><a href="#security">Security</a></li>
         </ol>
       </nav>
       <article class="prose">
-        <h2 id="installed">What gets installed</h2>
+        <h2 id="options">Three ways to use ArborSpace</h2>
+        <p>
+          <strong>As SaaS.</strong> ArborSpace hosts and operates the application. Your experts open
+          it in their browser, and there is nothing to install.
+        </p>
+        <p>
+          <strong>In your own cloud.</strong> The reference deployment is on Azure: App Service or
+          Container Apps, PostgreSQL Flexible Server, Blob Storage, Key Vault, and your own
+          container registry. It is deployed in your subscription, in the region you choose.
+        </p>
+        <p>
+          <strong>On your premises.</strong> Any container host, and a PostgreSQL instance you
+          already operate.
+        </p>
+
+        <h2 id="compare">What changes from one to the other</h2>
+        <div class="table-scroll">
+          <table class="data-table stack">
+            <thead><tr><th scope="col">Question</th><th scope="col">SaaS</th><th scope="col">Your cloud or your premises</th></tr></thead>
+            <tbody>
+              {options.map((o) => <tr><th scope="row">{o.q}</th><td data-label="SaaS">{o.saas}</td><td data-label="Your cloud or premises">{o.own}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          If your contracts require client data to stay on your own systems, choose your cloud or
+          your premises.
+        </p>
+
+        <h2 id="installed">If you host it: what gets installed</h2>
         <p>Three components, delivered as container images:</p>
         <ul>
           <li><strong>The applications:</strong> web apps for the ontology, the asset registry and the review queue.</li>
@@ -42,18 +80,7 @@ const faq = [
         </ul>
         <p>Nothing else. No agent on user machines, no proprietary database.</p>
 
-        <h2 id="where">Where it runs</h2>
-        <p>
-          <strong>On your premises.</strong> Any container host, and a PostgreSQL instance you
-          already operate.
-        </p>
-        <p>
-          <strong>In your own cloud.</strong> The reference deployment is on Azure: App Service or
-          Container Apps, PostgreSQL Flexible Server, Blob Storage, Key Vault, and your own
-          container registry. It is deployed in your subscription, in the region you choose.
-        </p>
-
-        <h2 id="network">What leaves your network</h2>
+        <h2 id="network">If you host it: what leaves your network</h2>
         <p>
           <strong>Nothing.</strong> Rules run inside the application. No data is sent to
           ArborSpace or to a third party.
@@ -63,7 +90,7 @@ const faq = [
           example Azure OpenAI in your subscription.
         </p>
 
-        <h2 id="questions">Questions your IT team will ask</h2>
+        <h2 id="questions">If you host it: questions your IT team will ask</h2>
         <div class="table-scroll">
           <table class="data-table">
             <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>

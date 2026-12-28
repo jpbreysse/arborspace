@@ -14,4 +14,14 @@ const docs = defineCollection({
   }),
 });
 
-export const collections = { docs };
+// News articles: one Markdown file per article (src/content/news/<slug>.md), published at /news/<slug>
+const news = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/news' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    date: z.coerce.date(),
+  }),
+});
+
+export const collections = { docs, news };
