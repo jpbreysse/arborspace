@@ -1,62 +1,71 @@
 ---
 import Page from '../../layouts/Page.astro';
 
-// The steps of a project, in order, for a due diligence firm.
-const project = [
+// The steps of a pilot, in order, for a due diligence firm
+const steps = [
   {
-    when: 'Weeks 1–2',
-    title: 'Choose the questions',
-    text: 'Pick three questions your reports must answer every time. They set the scope of everything that follows.',
-    example: 'Does the seller’s maintenance plan hold up?',
+    when: 'Week 1',
+    title: 'Choose one decision',
+    text: 'Pick a decision your experts make on every engagement, and one that costs you when it goes wrong.',
+    example: 'Can we rely on the seller’s maintenance plan?',
   },
   {
-    title: 'Customise the ontology',
-    text: 'Start from the ArborSpace model. Rename it in your firm’s words and add only what the questions need.',
-    example: 'GT1, its turbine model, its planned and completed inspections.',
+    when: 'Week 2',
+    title: 'Bring together what you know',
+    text: 'We gather the facts, the past reports and the checks your senior experts make by reflex. We put them into ArborSpace with you.',
+    example: 'The plan, the inspection history, and a reflex: compare every planned outage with the last one.',
   },
   {
-    title: 'Connect the external data',
-    text: 'Find where each piece of data sits, who owns it and how far it can be trusted, then link it to the model.',
-    example: 'The seller’s plan, the operator’s inspection history, the manufacturer’s intervals.',
+    when: 'Weeks 3–4',
+    title: 'Replay a finished engagement',
+    text: 'Take a file you have already delivered and run it again. Compare the result with the report you signed.',
+    example: 'The report accepted a 12-day outage. The same inspection took 15 days in 2025.',
   },
   {
-    title: 'Define the rules',
-    text: 'Write the first fifteen: what your senior engineers check, and the threshold at which they react.',
-    example: 'Flag any planned outage more than 10% away from comparable ones.',
-  },
-  {
-    when: 'Weeks 3–6',
-    title: 'Run it on your engagements',
-    text: 'Apply the rules to real files. Your engineers approve or reject each finding, and the rules improve.',
-    example: 'GT1: 12 days planned, 15 days in 2025. The engineer decides whether it goes into the report.',
+    when: 'Weeks 5–6',
+    title: 'Use it on a live engagement',
+    text: 'Your experts work with it on a current file. They keep the findings that help and reject the others.',
+    label: 'After Alder Creek',
+    example: 'On the next plant for sale, the same check runs on the new plan before the report is signed.',
   },
   {
     when: 'Week 6',
-    title: 'Decide what comes next',
-    text: 'Is the captured memory worth extending to the rest of the firm? Judge by the findings your engineers kept.',
-    example: 'Next question: what does the outage mean for the debt?',
+    title: 'Decide whether to go further',
+    text: 'Look at the comparison with your experts. If their work has not improved, you stop there.',
+    example: 'Next decision to try: what would a longer outage mean for the debt?',
   },
+];
+const measures = [
+  { title: 'What did we miss?', text: 'The points that ArborSpace raises on the finished engagement and that the report did not mention, or mentioned too late.' },
+  { title: 'How fast can we explain it?', text: 'The time it takes to answer “why did you conclude that?”, before and after.' },
+  { title: 'Is it useful to our experts?', text: 'The share of findings your experts keep. They are the only judges.' },
+  { title: 'Can we use it again?', text: 'What the finished engagement taught you and that already helps on the live one.' },
+];
+const needs = [
+  { title: 'Your experts', text: 'One or two senior people to share how they judge a file, then to review the findings.' },
+  { title: 'Two engagements', text: 'One that is finished, with its report and its source documents. One that is under way.' },
+  { title: 'Someone from IT', text: 'To choose where ArborSpace runs and give access to the data.', href: '/product/deployment', link: 'What your IT team needs to know' },
 ];
 ---
 <Page
   title="Pilot program"
-  description="A six-week ArborSpace pilot: fifteen rules written with your experts, applied to your own engagements."
+  description="A six-week pilot on your own engagements: see whether ArborSpace helps your experts miss less, explain faster and reuse what they know."
   eyebrow="Resources · Pilot program"
-  heading="Six weeks, fifteen rules, your own engagements."
-  lead="We propose a six-week pilot on a narrow scope of the firm. A pilot is measured in weeks, not in a transformation programme."
+  heading="Six weeks to put your firm’s experience to work."
+  lead="Test a new way to use what your experts know, on your own engagements. At the end, you see what it changed for them."
 >
   <section class="alt" id="why">
     <div class="wrap">
       <div class="section-head">
-        <h2>Start with one decision that matters.</h2>
+        <p class="eyebrow">Why a pilot</p>
+        <h2>The question is not whether the software works.</h2>
         <p class="lead">
-          Your firm already has the facts, the experience and the past reports. What is missing is
-          the link between them and the decisions you make. In six weeks, a pilot builds that link
-          on a narrow scope and tests it on a real engagement.
+          It is whether your experts work better with it. Do they catch what they would have missed?
+          Can they defend a conclusion without searching through old files? Does the next engagement
+          start from what the last one taught you?
         </p>
         <p class="lead">
-          At the end, you have a model in your firm’s words, fifteen rules tested by your engineers,
-          and real findings to decide whether to go further.
+          A pilot answers these questions on one decision, with your own files.
         </p>
       </div>
     </div>
@@ -65,26 +74,62 @@ const project = [
   <section id="steps">
     <div class="wrap">
       <div class="section-head">
-        <h2>The steps of a project.</h2>
+        <p class="eyebrow">Six weeks</p>
+        <h2>From one decision to a clear answer.</h2>
         <p class="lead">
-          From the first question to the decision. The example is a due diligence firm
+          The example is a due diligence firm
           reviewing <a href="/solutions/energy-assets#case">Alder Creek</a>, a fictional gas-fired power plant.
         </p>
       </div>
       <ol class="plan">
-        {project.map((p) => (
+        {steps.map((s) => (
           <li>
-            <p class="plan-when">{p.when}</p>
+            <p class="plan-when">{s.when}</p>
             <div class="plan-body">
-              <h3>{p.title}</h3>
-              <p>{p.text}</p>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
             </div>
-            <p class="plan-example"><span>At Alder Creek</span>{p.example}</p>
+            <p class="plan-example"><span>{s.label ?? 'At Alder Creek'}</span>{s.example}</p>
           </li>
         ))}
       </ol>
-      <div class="actions">
-        <a class="btn btn-outline btn-lg" href="/product/deployment">What your IT team needs to know →</a>
+    </div>
+  </section>
+
+  <section class="alt" id="measures">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Before and after</p>
+        <h2>How we measure success.</h2>
+        <p class="lead">
+          In the first week, we note how your experts work today. At the end, we compare on four
+          points, using your own files.
+        </p>
+      </div>
+      <div class="cards">
+        {measures.map((m) => <div class="card"><h3>{m.title}</h3><p>{m.text}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="needs">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Your part</p>
+        <h2>What we need from your team.</h2>
+        <p class="lead">
+          Their experience, above all. We take care of the setup: we build an <a href="/product/ontology">ontology</a> in your firm’s words
+          and write your experts’ checks as <a href="/product/rules">rules</a>. They stay yours after the pilot.
+        </p>
+      </div>
+      <div class="cards three">
+        {needs.map((n) => (
+          <div class="card">
+            <h3>{n.title}</h3>
+            <p>{n.text}</p>
+            {n.href && <a class="more" href={n.href}>{n.link} →</a>}
+          </div>
+        ))}
       </div>
     </div>
   </section>

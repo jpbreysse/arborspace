@@ -126,4 +126,4 @@ So if a verdict swings from `fail` to `pass` and back to `fail` while a proposal
 
 ## Starting with a pilot
 
-In a pilot, the first two weeks are used to write the first fifteen rules, starting from three questions put to your experts. The following four apply them to your own engagements. [How the pilot works →](/resources/pilot)
+In a pilot, the first rules come from one decision your experts make on every engagement. They are then tested on an engagement you have already finished, and on one that is under way. [How the pilot works →](/resources/pilot)

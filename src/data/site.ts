@@ -29,7 +29,7 @@ export const nav: NavGroup[] = [
   {
     label: 'Resources',
     items: [
-      { label: 'Pilot program', href: '/resources/pilot', description: 'Six weeks, fifteen rules, your own engagements' },
+      { label: 'Pilot program', href: '/resources/pilot', description: 'Six weeks to see what changes for your experts' },
     ],
   },
   {
